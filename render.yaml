@@ -1,0 +1,17 @@
+# One-click Render deploy: a single web service serves BOTH the API and the website.
+# You only need to paste your MongoDB connection string (MONGODB_URI) when Render asks.
+services:
+  - type: web
+    name: pulse-social
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix frontend && npm run build --prefix frontend && npm install --prefix backend --omit=optional
+    startCommand: node backend/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false

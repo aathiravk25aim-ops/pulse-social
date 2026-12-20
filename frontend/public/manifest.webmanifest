@@ -1,0 +1,10 @@
+{
+  "name": "Pulse",
+  "short_name": "Pulse",
+  "description": "Share moments, like and comment.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#dff3ff",
+  "theme_color": "#3b5bff",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
